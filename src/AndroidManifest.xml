@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.redprobe.app" android:versionCode="22" android:versionName="0.8.7">
+<uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<queries><package android:name="com.netease.cloudmusic"/></queries>
+<application android:enableOnBackInvokedCallback="false" android:icon="@drawable/record" android:allowBackup="false" android:label="红心助手" android:theme="@style/ProbeTheme">
+<activity android:name="local.redprobe.Probe" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<service android:name="local.redprobe.Listener" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:exported="false"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
+<service android:name="local.redprobe.Cover" android:label="红心助手 · 封面悬浮窗" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+    <meta-data android:name="android.accessibilityservice" android:resource="@xml/access"/>
+</service>
+<receiver android:name="local.redprobe.Undo" android:exported="false"/>
+</application></manifest>
